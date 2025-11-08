@@ -1,0 +1,94 @@
+import java.util.*;
+
+class Student {
+    int id;
+    String name;
+    double marks;
+
+    Student(int id, String name, double marks) {
+        this.id = id;
+        this.name = name;
+        this.marks = marks;
+    }
+
+    void display() {
+        System.out.println(id + " | " + name + " | " + marks);
+    }
+}
+
+class StudentManagement {
+    ArrayList<Student> list = new ArrayList<>();
+
+    void addStudent(Student s) {
+        list.add(s);
+        System.out.println("Student added successfully!");
+    }
+
+    void showAll() {
+        for (Student s : list)
+            s.display();
+    }
+
+    void searchStudent(int id) {
+        for (Student s : list) {
+            if (s.id == id) {
+                s.display();
+                return;
+            }
+        }
+        System.out.println("Student not found!");
+    }
+
+    void deleteStudent(int id) {
+        Iterator<Student> it = list.iterator();
+        while (it.hasNext()) {
+            if (it.next().id == id) {
+                it.remove();
+                System.out.println("Student deleted!");
+                return;
+            }
+        }
+        System.out.println("Student not found!");
+    }
+}
+
+public class StudentRecordSystem {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        StudentManagement sm = new StudentManagement();
+
+        while (true) {
+            System.out.println("\n1. Add Student\n2. Show All\n3. Search\n4. Delete\n5. Exit");
+            System.out.print("Enter choice: ");
+            int ch = sc.nextInt();
+            sc.nextLine();
+
+            switch (ch) {
+                case 1:
+                    System.out.print("Enter ID, Name, Marks: ");
+                    int id = sc.nextInt();
+                    sc.nextLine();
+                    String name = sc.nextLine();
+                    double marks = sc.nextDouble();
+                    sm.addStudent(new Student(id, name, marks));
+                    break;
+                case 2:
+                    sm.showAll();
+                    break;
+                case 3:
+                    System.out.print("Enter ID to search: ");
+                    sm.searchStudent(sc.nextInt());
+                    break;
+                case 4:
+                    System.out.print("Enter ID to delete: ");
+                    sm.deleteStudent(sc.nextInt());
+                    break;
+                case 5:
+                    System.out.println("Exiting Student System...");
+                    return;
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
